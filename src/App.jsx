@@ -108,7 +108,7 @@ function App() {
     };
 
     const handleAdminLogin = () => {
-        if (passwordInput === '8888') {
+        if (passwordInput === 'maoshuyijiaqin') {
             setIsAdmin(true);
             setShowAdminLogin(false);
             setPasswordInput('');
