@@ -95,7 +95,8 @@ const DishForm = ({ onDishAdded, initialData = null, onCancel = null }) => {
                     name: '',
                     category: FORM_CATEGORIES[0],
                     ingredients: '',
-                    taste: ''
+                    taste: '',
+                    recipe: ''
                 });
                 setImageFile(null);
                 setPreviewUrl('');
