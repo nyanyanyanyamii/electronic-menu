@@ -2,17 +2,22 @@ import React, { useState, useEffect } from 'react';
 import Entrance from './components/Entrance';
 import Randomizer from './components/Randomizer';
 import IngredientMatcher from './components/IngredientMatcher';
+import DishSearch from './components/DishSearch';
+import RecipeModal from './components/RecipeModal';
 import AdminDashboard from './components/Admin/AdminDashboard';
 import { supabaseService } from './services/supabaseService';
 import { mockDishes } from './data/mockDishes';
 import { CATEGORIES } from './constants/categories';
 import './styles/main.css';
 
-const MenuGrid = ({ dishes }) => (
+const MenuGrid = ({ dishes, onDishClick }) => (
     <div className="grid-menu">
         {dishes.map(dish => (
             <div key={dish.id} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '0' }}>
-                <div style={{ position: 'relative', paddingTop: '75%', overflow: 'hidden', borderRadius: '16px 16px 0 0' }}>
+                <div
+                    style={{ position: 'relative', paddingTop: '75%', overflow: 'hidden', borderRadius: '16px 16px 0 0', cursor: 'pointer' }}
+                    onClick={() => onDishClick && onDishClick(dish)}
+                >
                     <img
                         src={dish.image}
                         alt={dish.name}
@@ -60,7 +65,9 @@ function App() {
     const [isAdmin, setIsAdmin] = useState(false);
     const [showAdminLogin, setShowAdminLogin] = useState(false);
     const [passwordInput, setPasswordInput] = useState('');
+
     const [selectedCategory, setSelectedCategory] = useState('全部');
+    const [selectedRecipeDish, setSelectedRecipeDish] = useState(null);
 
     const isConfigured = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY;
 
@@ -160,6 +167,12 @@ function App() {
                         >
                             冰箱搜菜
                         </button>
+                        <button
+                            className={view === 'search' ? 'btn btn-primary' : 'btn btn-secondary'}
+                            onClick={() => setView('search')}
+                        >
+                            查找菜品
+                        </button>
 
                         {!isAdmin ? (
                             <button className="btn" style={{ background: 'transparent', border: '1px solid #eee', padding: '10px' }} onClick={() => setShowAdminLogin(true)}>
@@ -242,16 +255,19 @@ function App() {
                                             <p>该分类下暂无菜谱</p>
                                         </div>
                                     ) : (
-                                        <MenuGrid dishes={filteredDishes} />
+                                        <MenuGrid dishes={filteredDishes} onDishClick={setSelectedRecipeDish} />
                                     )}
                                 </>
                             )}
 
                             {view === 'random' && (
-                                <Randomizer dishes={dishes} />
+                                <Randomizer dishes={dishes} onDishClick={setSelectedRecipeDish} />
                             )}
                             {view === 'ingredients' && (
                                 <IngredientMatcher dishes={dishes} />
+                            )}
+                            {view === 'search' && (
+                                <DishSearch dishes={dishes} onDishClick={setSelectedRecipeDish} />
                             )}
                             {view === 'admin' && (
                                 <AdminDashboard
@@ -293,6 +309,13 @@ function App() {
                     </div>
                 )}
             </div>
+
+            {selectedRecipeDish && (
+                <RecipeModal
+                    dish={selectedRecipeDish}
+                    onClose={() => setSelectedRecipeDish(null)}
+                />
+            )}
         </>
     );
 }

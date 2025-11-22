@@ -43,7 +43,8 @@ export const supabaseService = {
                     image: dishData.image,
                     category: dishData.category,
                     ingredients: dishData.ingredients, // Array
-                    taste: dishData.taste
+                    taste: dishData.taste,
+                    recipe: dishData.recipe
                 }
             ])
             .select();

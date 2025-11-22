@@ -9,7 +9,8 @@ const DishForm = ({ onDishAdded, initialData = null, onCancel = null }) => {
         name: '',
         category: FORM_CATEGORIES[0],
         ingredients: '',
-        taste: ''
+        taste: '',
+        recipe: ''
     });
     const [imageFile, setImageFile] = useState(null);
     const [previewUrl, setPreviewUrl] = useState('');
@@ -23,7 +24,8 @@ const DishForm = ({ onDishAdded, initialData = null, onCancel = null }) => {
                 name: initialData.name || '',
                 category: initialData.category || FORM_CATEGORIES[0],
                 ingredients: Array.isArray(initialData.ingredients) ? initialData.ingredients.join(', ') : (initialData.ingredients || ''),
-                taste: initialData.taste || ''
+                taste: initialData.taste || '',
+                recipe: initialData.recipe || ''
             });
             setPreviewUrl(initialData.image || '');
         } else {
@@ -32,7 +34,8 @@ const DishForm = ({ onDishAdded, initialData = null, onCancel = null }) => {
                 name: '',
                 category: FORM_CATEGORIES[0],
                 ingredients: '',
-                taste: ''
+                taste: '',
+                recipe: ''
             });
             setPreviewUrl('');
             setImageFile(null);
@@ -186,6 +189,27 @@ const DishForm = ({ onDishAdded, initialData = null, onCancel = null }) => {
                         onChange={handleChange}
                         placeholder="例如：甜咸, 软糯"
                         style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }}
+                    />
+                </div>
+
+                <div>
+                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: 'bold' }}>
+                        食谱 <span style={{ color: '#999', fontWeight: 'normal' }}>(选填)</span>
+                    </label>
+                    <textarea
+                        name="recipe"
+                        value={formData.recipe}
+                        onChange={handleChange}
+                        placeholder="在此输入详细的烹饪步骤..."
+                        rows="6"
+                        style={{
+                            width: '100%',
+                            padding: '10px',
+                            borderRadius: '4px',
+                            border: '1px solid #ddd',
+                            resize: 'vertical',
+                            fontFamily: 'inherit'
+                        }}
                     />
                 </div>
 

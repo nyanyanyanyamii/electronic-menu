@@ -3,6 +3,11 @@ import DishForm from './DishForm';
 
 const AdminDashboard = ({ dishes, onDishAdded, onDishUpdated, onDishDeleted }) => {
     const [editingDish, setEditingDish] = useState(null);
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const filteredDishes = searchTerm.trim() === ''
+        ? dishes
+        : dishes.filter(dish => dish.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
     const handleFormSubmit = (dish) => {
         if (editingDish) {
@@ -26,11 +31,27 @@ const AdminDashboard = ({ dishes, onDishAdded, onDishUpdated, onDishDeleted }) =
             </div>
 
             <h3 style={{ borderBottom: '2px solid #eee', paddingBottom: '10px', marginBottom: '20px' }}>
-                已发布菜谱 ({dishes.length})
+                已发布菜谱 ({filteredDishes.length})
             </h3>
 
+            <div style={{ marginBottom: '20px' }}>
+                <input
+                    type="text"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    placeholder="🔍 搜索要管理的菜品..."
+                    style={{
+                        width: '100%',
+                        padding: '10px',
+                        borderRadius: '8px',
+                        border: '1px solid #ddd',
+                        fontSize: '0.9rem'
+                    }}
+                />
+            </div>
+
             <div style={{ display: 'grid', gap: '15px' }}>
-                {dishes.map(dish => (
+                {filteredDishes.map(dish => (
                     <div key={dish.id} className="card" style={{ display: 'flex', alignItems: 'center', padding: '15px' }}>
                         <img
                             src={dish.image || 'https://via.placeholder.com/60?text=No+Img'}
